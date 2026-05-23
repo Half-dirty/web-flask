@@ -1,0 +1,20 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.hero {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.card {
+    border-radius: 0.85rem;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+code {
+    color: #842029;
+}

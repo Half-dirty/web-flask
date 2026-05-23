@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% macro render_comment(comment, is_reply=False) %}
+    <div class="comment d-flex {% if is_reply %}comment-reply ms-5 mt-3{% else %}mt-4{% endif %}">
+        <div class="comment-avatar flex-shrink-0 me-3" aria-hidden="true">•••</div>
+        <div class="comment-body">
+            <h6 class="comment-author mb-1">{{ comment.author }}</h6>
+            <p class="comment-text mb-0">{{ comment.text }}</p>
+
+            {% if comment.replies %}
+                <div class="comment-replies">
+                    {% for reply in comment.replies %}
+                        {{ render_comment(reply, True) }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endmacro %}
+
+{% block content %}
+<article class="post-page mx-auto py-4">
+    <h1 class="post-title mb-3">{{ post.title }}</h1>
+
+    <p class="post-meta mb-3">
+        {{ post.author }}, {{ post.date.strftime('%d.%m.%Y') }}
+    </p>
+
+    <img
+        class="post-image img-fluid rounded mb-5"
+        src="{{ url_for('static', filename='images/' + post.image_id) }}"
+        alt="Изображение к посту «{{ post.title }}»"
+    >
+
+    <div class="post-text mb-4">
+        {{ post.text }}
+    </div>
+
+    <section class="comment-form-section card mb-4">
+        <div class="card-header">Оставьте комментарий</div>
+        <div class="card-body">
+            <form action="#" method="post">
+                <div class="mb-3">
+                    <label class="visually-hidden" for="comment-text">Текст комментария</label>
+                    <textarea class="form-control" id="comment-text" name="comment" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="comments-section" aria-label="Комментарии">
+        {% for comment in post.comments %}
+            {{ render_comment(comment) }}
+        {% endfor %}
+    </section>
+</article>
+{% endblock %}

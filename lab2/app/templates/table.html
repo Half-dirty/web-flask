@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-3">{{ title }}</h1>
+<p class="text-muted">{{ description }}</p>
+
+{% set rows = items | list %}
+{% if rows %}
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th scope="col">Ключ</th>
+            <th scope="col">Значение</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for key, value in rows %}
+        <tr>
+            <td class="fw-semibold">{{ key }}</td>
+            <td class="text-break">{{ value }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">{{ empty_message }}</div>
+{% endif %}
+{% endblock %}

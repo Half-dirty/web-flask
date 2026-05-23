@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Проверка номера телефона</h1>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <form method="post" action="{{ url_for('phone_form') }}" class="card card-body shadow-sm" novalidate>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Номер телефона</label>
+                <input
+                    type="text"
+                    class="form-control {% if error %}is-invalid{% endif %}"
+                    id="phone"
+                    name="phone"
+                    value="{{ phone }}"
+                    placeholder="+7 (123) 456-75-90"
+                >
+                {% if error %}
+                <div class="invalid-feedback">{{ error }}</div>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn btn-primary">Проверить</button>
+        </form>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header">Результат</div>
+            <div class="card-body">
+                {% if formatted_phone %}
+                <p class="mb-0">Преобразованный номер: <strong>{{ formatted_phone }}</strong></p>
+                {% else %}
+                <p class="mb-0 text-muted">Введите номер и нажмите кнопку проверки.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="alert alert-secondary mt-3 mb-0">
+            Допустимые примеры: <code>+7 (123) 456-75-90</code>, <code>8(123)4567590</code>, <code>123.456.75.90</code>.
+        </div>
+    </div>
+</div>
+{% endblock %}
