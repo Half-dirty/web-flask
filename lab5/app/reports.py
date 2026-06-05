@@ -3,7 +3,7 @@ from datetime import datetime
 from io import StringIO
 
 from flask import Blueprint, Response, render_template, request, url_for
-from flask_login import current_user
+from flask_login import current_user # type: ignore
 
 
 PER_PAGE = 10

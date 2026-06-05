@@ -141,7 +141,7 @@ def reviews(course_id):
         reviews=pagination.items,
         pagination=pagination,
         sort=sort,
-        sort_params={'sort': sort},
+        sort_params={'sort': sort, 'course_id': course.id},
         user_review=user_review_for(course_id),
         rating_options=RATING_OPTIONS,
     )
