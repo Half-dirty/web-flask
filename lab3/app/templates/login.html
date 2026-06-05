@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% set title = "Вход" %}
+
+{% block content %}
+    <h1>Вход</h1>
+
+    <form method="post" class="form">
+        <input type="hidden" name="next" value="{{ next_page or '' }}">
+
+        <label for="username">Логин</label>
+        <input id="username" name="username" type="text" required>
+
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" required>
+
+        <label class="checkbox">
+            <input name="remember" type="checkbox">
+            Запомнить меня
+        </label>
+
+        <button type="submit">Войти</button>
+    </form>
+{% endblock %}

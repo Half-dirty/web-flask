@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% set title = "Журнал посещений" %}
+
+{% block content %}
+    <div class="page-header">
+        <h1>Журнал посещений</h1>
+    </div>
+
+    {% if has_right('view_visit_reports') %}
+        <div class="report-links">
+            <a class="button secondary" href="{{ url_for('reports.report_pages') }}">Отчёт по страницам</a>
+            <a class="button secondary" href="{{ url_for('reports.report_users') }}">Отчёт по пользователям</a>
+        </div>
+    {% endif %}
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Пользователь</th>
+                <th>Страница</th>
+                <th>Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+                <tr>
+                    <td>{{ (page - 1) * per_page + loop.index }}</td>
+                    <td>{{ log_user_name(log) }}</td>
+                    <td>{{ log.path }}</td>
+                    <td>{{ format_datetime(log.created_at) }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">Записи журнала отсутствуют.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if pages_count > 1 %}
+        <div class="pagination">
+            {% if page > 1 %}
+                <a class="button small secondary" href="{{ url_for('reports.index', page=page - 1) }}">Назад</a>
+            {% endif %}
+
+            <span>Страница {{ page }} из {{ pages_count }}</span>
+
+            {% if page < pages_count %}
+                <a class="button small secondary" href="{{ url_for('reports.index', page=page + 1) }}">Вперёд</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

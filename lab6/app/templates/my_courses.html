@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from 'pagination.html' import render_pagination %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap mb-4">
+        <h2 class="m-0 text-uppercase font-weight-bold">Мои курсы</h2>
+        <a class="btn btn-dark" href="{{ url_for('courses.new') }}">Создать курс</a>
+    </div>
+
+    {% if courses %}
+        <div class="courses-list container-fluid mt-3 mb-3 px-0">
+            {% for course in courses %}
+                <div class="row p-3 border rounded mb-3" data-url="{{ url_for('courses.show', course_id=course.id) }}">
+                    <div class="col-md-3 mb-3 mb-md-0 d-flex align-items-center justify-content-center">
+                        {% set image_url = course.bg_image.url if course.bg_image else url_for('static', filename='images/polytech_logo.png') %}
+                        <div class="course-logo" style="background-image: url({{ image_url }});"></div>
+                    </div>
+                    <div class="col-md-9 align-items-center">
+                        <div class="d-flex">
+                            <h4 class="text-uppercase">{{ course.name }}</h4>
+                            <p class="ms-auto rating">
+                                <span>★</span> <span>{{ "%.2f" | format(course.rating) }}</span>
+                            </p>
+                        </div>
+                        <p class="text-muted my-3">{{ course.category.name }}</p>
+                        <p>{{ course.short_desc | truncate(200) }}</p>
+                        <a class="btn btn-outline-dark btn-sm" href="{{ url_for('courses.show', course_id=course.id) }}">Открыть</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-5">
+            {{ render_pagination(pagination, 'my_courses') }}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            У вас пока нет созданных курсов. Нажмите «Создать курс», заполните форму и сохраните запись.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

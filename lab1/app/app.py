@@ -26,6 +26,8 @@ def generate_post(i):
     return {
         'title': 'Заголовок поста',
         'text': fake.paragraph(nb_sentences=100),
+        # 'title': '',
+        # 'text': '',
         'author': fake.name(),
         'date': fake.date_time_between(start_date='-2y', end_date='now'),
         'image_id': f'{images_ids[i]}.jpg',

@@ -1,0 +1,102 @@
+{% macro user_form(form_action, submit_text, roles, errors, form_data, user, include_credentials, role_disabled=False) %}
+<form method="post" action="{{ form_action }}" class="form" novalidate>
+    {% if include_credentials %}
+        <div class="form-group">
+            <label for="login">Логин</label>
+            <input
+                id="login"
+                name="login"
+                type="text"
+                value="{{ form_data.get('login', '') }}"
+                class="{{ 'is-invalid' if errors.get('login') }}"
+            >
+            {% for error in errors.get('login', []) %}
+                <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                class="{{ 'is-invalid' if errors.get('password') }}"
+            >
+            {% for error in errors.get('password', []) %}
+                <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% set last_name_value = user_form_value(form_data, user, 'last_name') %}
+    <div class="form-group">
+        <label for="last_name">Фамилия</label>
+        <input
+            id="last_name"
+            name="last_name"
+            type="text"
+            value="{{ last_name_value }}"
+            class="{{ 'is-invalid' if errors.get('last_name') }}"
+        >
+        {% for error in errors.get('last_name', []) %}
+            <div class="field-error">{{ error }}</div>
+        {% endfor %}
+    </div>
+
+    {% set first_name_value = user_form_value(form_data, user, 'first_name') %}
+    <div class="form-group">
+        <label for="first_name">Имя</label>
+        <input
+            id="first_name"
+            name="first_name"
+            type="text"
+            value="{{ first_name_value }}"
+            class="{{ 'is-invalid' if errors.get('first_name') }}"
+        >
+        {% for error in errors.get('first_name', []) %}
+            <div class="field-error">{{ error }}</div>
+        {% endfor %}
+    </div>
+
+    {% set middle_name_value = user_form_value(form_data, user, 'middle_name') %}
+    <div class="form-group">
+        <label for="middle_name">Отчество</label>
+        <input
+            id="middle_name"
+            name="middle_name"
+            type="text"
+            value="{{ middle_name_value }}"
+        >
+    </div>
+
+    {% set selected_role = user_form_value(form_data, user, 'role_id') %}
+    <div class="form-group">
+        <label for="role_id">Роль</label>
+        <select
+            id="role_id"
+            name="role_id"
+            class="{{ 'is-invalid' if errors.get('role_id') }}"
+            {% if role_disabled %}disabled{% endif %}
+        >
+            <option value="" {{ 'selected' if selected_role|string == '' else '' }}>Без роли</option>
+            {% for role in roles %}
+                <option value="{{ role.id }}" {{ 'selected' if selected_role|string == role.id|string else '' }}>
+                    {{ role.name }}
+                </option>
+            {% endfor %}
+        </select>
+        {% if role_disabled %}
+            <div class="field-help">Обычный пользователь не может изменять свою роль.</div>
+        {% endif %}
+        {% for error in errors.get('role_id', []) %}
+            <div class="field-error">{{ error }}</div>
+        {% endfor %}
+    </div>
+
+    <div class="form-actions">
+        <button class="button" type="submit">{{ submit_text }}</button>
+        <a class="button secondary" href="{{ url_for('index') }}">Отмена</a>
+    </div>
+</form>
+{% endmacro %}

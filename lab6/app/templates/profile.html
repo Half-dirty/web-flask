@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4 text-center text-uppercase font-weight-bold">Профиль</h2>
+
+    <div class="card mx-auto" style="max-width: 720px;">
+        <div class="card-body">
+            <table class="table table-bordered mb-0">
+                <tbody>
+                    <tr>
+                        <th style="width: 35%;">Идентификатор</th>
+                        <td>{{ current_user.id }}</td>
+                    </tr>
+                    <tr>
+                        <th>Фамилия</th>
+                        <td>{{ current_user.last_name }}</td>
+                    </tr>
+                    <tr>
+                        <th>Имя</th>
+                        <td>{{ current_user.first_name }}</td>
+                    </tr>
+                    <tr>
+                        <th>Отчество</th>
+                        <td>{{ current_user.middle_name or '—' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Логин</th>
+                        <td>{{ current_user.login }}</td>
+                    </tr>
+                    <tr>
+                        <th>Дата регистрации</th>
+                        <td>{{ current_user.created_at.strftime('%d.%m.%Y %H:%M:%S') if current_user.created_at else '—' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

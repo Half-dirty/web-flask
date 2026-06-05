@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_user_form_macro.html" import user_form with context %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+    {{ user_form(form_action, submit_text, roles, errors, form_data, user, include_credentials) }}
+{% endblock %}

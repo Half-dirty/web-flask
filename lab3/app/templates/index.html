@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% set title = "Главная" %}
+
+{% block content %}
+    <h1>Главная страница</h1>
+    {% if current_user.is_authenticated %}
+        <p>Вы вошли как <strong>{{ current_user.username }}</strong>.</p>
+    {% else %}
+        <p>Вы не вошли в систему.</p>
+    {% endif %}
+{% endblock %}
